@@ -1,0 +1,7 @@
+{
+  "refresh_seconds": 30,
+  "window_width": 140,
+  "window_height": 56,
+  "edge_margin_px": 12,
+  "alpha": 0.92
+}
