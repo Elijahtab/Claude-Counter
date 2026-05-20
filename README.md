@@ -12,7 +12,8 @@ wk ▓▓▓▓▓░░░░░░░░░  37%  4d12h
 - Borderless, terminal-styled, pinned above other windows.
 - Drag the **body** to move; drag the **edges** to resize width and height
   independently. New size persists to `config.json`.
-- Right-click for menu (Refresh / Quit). `Cmd-Q` to quit.
+- Three ways to quit: right-click the HUD → Quit, click the **◧** menu-bar
+  icon → Quit, or `Cmd-Q` while the HUD is focused.
 
 ## Usage limits — no setup needed
 
@@ -41,6 +42,19 @@ python3 -m pip install -r requirements.txt
 
 On first launch macOS will prompt for Keychain access to read the Claude Code
 OAuth token. Click **Always Allow** to silence future prompts.
+
+## Launch from Finder
+
+The repo ships a `Claude-Counter.app` bundle in the project root that wraps
+`run.sh`. Double-click it from Finder, or drag it to your Dock / Launchpad
+for one-click launching. Because the bundle is unsigned, the first launch
+will trigger a Gatekeeper warning — right-click the bundle → **Open** to
+bypass it once, and subsequent double-clicks will work normally.
+
+The bundle is an **accessory** app (`LSUIElement`), so it does not add a
+Dock icon. It does add a small **◧** menu-bar icon whose menu offers
+Refresh and Quit — that, the HUD's own right-click menu, and `Cmd-Q` are
+the three ways to quit.
 
 ## Run at login (optional)
 

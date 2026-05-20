@@ -1,0 +1,13 @@
+#!/bin/bash
+# Bundle launcher. Resolves the project root via the bundle's own path so the
+# .app stays portable (move/rename works as long as it lives next to the
+# project checkout — or symlink the project dir into Resources).
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PROJECT="$(cd "$HERE/../.." && cd .. && pwd)"
+if [ ! -f "$PROJECT/counter.py" ]; then
+  # Fallback: hard-coded install path.
+  PROJECT="/Applications/Claude-Counter"
+fi
+cd "$PROJECT"
+exec ./run.sh

@@ -32,6 +32,7 @@ from AppKit import (
     NSMenu,
     NSMenuItem,
     NSScreen,
+    NSStatusBar,
     NSString,
     NSTimer,
     NSTrackingArea,
@@ -39,6 +40,7 @@ from AppKit import (
     NSTrackingInVisibleRect,
     NSTrackingMouseEnteredAndExited,
     NSTrackingMouseMoved,
+    NSVariableStatusItemLength,
     NSView,
     NSWindow,
     NSWindowStyleMaskBorderless,
@@ -376,6 +378,30 @@ class AppDelegate(NSObject):
         self._key_monitor = NSEvent.addLocalMonitorForEventsMatchingMask_handler_(
             1 << NSEventTypeKeyDown, handler
         )
+
+        # Menu-bar status item — gives a permanently visible Quit affordance
+        # since the HUD itself is borderless and accessory-mode hides the Dock
+        # icon. Retained on self so AppKit doesn't release it.
+        self._status_item = NSStatusBar.systemStatusBar().statusItemWithLength_(
+            NSVariableStatusItemLength
+        )
+        button = self._status_item.button()
+        if button is not None:
+            button.setTitle_("◧")
+            button.setToolTip_("Claude Counter")
+        status_menu = NSMenu.alloc().init()
+        sm_refresh = NSMenuItem.alloc().initWithTitle_action_keyEquivalent_(
+            "Refresh now", b"refreshNow:", ""
+        )
+        sm_refresh.setTarget_(view)
+        status_menu.addItem_(sm_refresh)
+        status_menu.addItem_(NSMenuItem.separatorItem())
+        sm_quit = NSMenuItem.alloc().initWithTitle_action_keyEquivalent_(
+            "Quit Claude Counter", b"terminate:", "q"
+        )
+        sm_quit.setTarget_(NSApp)
+        status_menu.addItem_(sm_quit)
+        self._status_item.setMenu_(status_menu)
 
         self._win = win
         self._view = view
