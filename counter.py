@@ -183,16 +183,21 @@ class HudView(NSView):
 
         snap = self._snap
         bar_chars = self._bar_chars(bounds.size.width)
-        # Vertically center the two rows so increased height adds padding,
+        rows = [
+            ("5h", snap.five_hour),
+            ("wk", snap.seven_day),
+        ]
+        if snap.seven_day_fable is not None:
+            rows.append(("fb", snap.seven_day_fable))
+        # Vertically center the rows so increased height adds padding,
         # not awkward top-anchored whitespace.
         row_gap = 4.0
-        content_h = 2 * self._line_h + row_gap
-        top1 = max(4.0, (bounds.size.height - content_h) / 2.0)
-        top2 = top1 + self._line_h + row_gap
-        self._draw_row("5h", snap.five_hour.utilization,
-                       format_countdown(snap.five_hour.resets_at), top1, bar_chars)
-        self._draw_row("wk", snap.seven_day.utilization,
-                       format_countdown(snap.seven_day.resets_at), top2, bar_chars)
+        content_h = len(rows) * self._line_h + (len(rows) - 1) * row_gap
+        top = max(4.0, (bounds.size.height - content_h) / 2.0)
+        for label, win in rows:
+            self._draw_row(label, win.utilization,
+                           format_countdown(win.resets_at), top, bar_chars)
+            top += self._line_h + row_gap
 
     def updateTrackingAreas(self):
         for area in list(self.trackingAreas()):

@@ -1,13 +1,17 @@
 # Claude Counter
 
 A tiny always-on-top macOS HUD that shows your Claude Code usage at a glance:
-the **5-hour** and **weekly** utilization bars from the same `/api/oauth/usage`
-endpoint that powers `claude /usage`.
+the **5-hour**, **weekly**, and **Fable weekly** utilization bars from the same
+`/api/oauth/usage` endpoint that powers `claude /usage`.
 
 ```
 5h ▓▓▓▓▓▓░░░░░░░░  43%  2h17m
 wk ▓▓▓▓▓░░░░░░░░░  37%  4d12h
+fb ▓░░░░░░░░░░░░░  10%  6d11h
 ```
+
+The **fb** (Fable) row appears only when your account reports a model-scoped
+weekly limit for Fable.
 
 - Borderless, terminal-styled, pinned above other windows.
 - Drag the **body** to move; drag the **edges** to resize width and height
